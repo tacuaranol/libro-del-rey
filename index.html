@@ -2209,6 +2209,11 @@ const $ = id => document.getElementById(id);
 const N = 10, MAXL = 5;
 const ls = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) {} } };
 const shuffle = a => { a = a.slice(); for (let j = a.length - 1; j > 0; j--) { const k = Math.floor(Math.random() * (j + 1));[a[j], a[k]] = [a[k], a[j]] } return a };
+const okBag = {}; function okPlace(ok, ds) {
+  const n = ds.length + 1; let b = okBag[n] || (okBag[n] = { q: [], last: -1 });
+  if (!b.q.length) { b.q = shuffle([...Array(n).keys()]); if (b.q[0] === b.last && n > 1) b.q.push(b.q.shift()) }
+  const p = b.q.shift(); b.last = p; const r = shuffle(ds); r.splice(p, 0, ok); return r;
+}
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const nice = n => { let s = String(n).toLowerCase(); for (const w of ["Arturo", "Agustín", "Excalibur", "Laia", "Merlín", "Camelot", "Nieves"]) s = s.replace(new RegExp(w.toLowerCase(), "g"), w); return s };
 const glyphs = e => { try { return [...new Intl.Segmenter("es", { granularity: "grapheme" }).segment(e)].length } catch (x) { return [...e].length } };
@@ -2848,7 +2853,7 @@ function round() {
   hint(H[tp] || (r ? "¡Adivinanza! Lee todo con calma" : "Lee la frase"), H[tp] || r ? "ok" : "");
   $("ready").textContent = tp === "Voz alta" ? "¡YA SE LA LEÍ!" : "¡YA LO LEÍ!";
   const o = $("opts"); o.classList.add("hide"); o.innerHTML = "";
-  const all = shuffle([ok, ...ds]);
+  const all = okPlace(ok, ds);
   all.forEach(e => { const b = document.createElement("button"); b.className = "med"; b.textContent = e; const g = glyphs(e); if (g >= 3) b.classList.add("g3"); else if (g === 2) b.classList.add("g2"); b.setAttribute("aria-label", "opción"); b.addEventListener("click", () => answer(b, e === ok)); o.appendChild(b) });
   o.dataset.n = all.length;
   cur = { t0: performance.now(), lectura: 0, t1: 0, errores: 0, tipo: r ? "adivinanza" : tp.toLowerCase() || "frase", frase: t.replace(/ \/ /g, " "), palabras: words(t) };
@@ -3606,7 +3611,7 @@ const PL = (() => {
     $("tnext").hidden = !!L.ask; $("choices").hidden = !L.ask;
     play("blip");
     if (L.ask) {
-      const opts = shuffle([rid[1], rid[2], rid[3]]);
+      const opts = okPlace(rid[1], [rid[2], rid[3]]);
       $("choices").innerHTML = `<div class="cwait"></div>` + opts.map((e, n) => `<button class="choice" data-k="${n + 1}" data-ok="${e === rid[1] ? 1 : 0}">${e}</button>`).join("");
       $("choices").classList.add("locked");
       const w = $("choices").querySelector(".cwait"); w.style.setProperty("--d", "5000ms");
