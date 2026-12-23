@@ -371,7 +371,7 @@ table.last td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:n
 <script>
 (function(){
   function fs(){var d=document.documentElement,r=d.requestFullscreen||d.webkitRequestFullscreen;if(!r||document.fullscreenElement||document.webkitFullscreenElement)return;try{var p=r.call(d,{navigationUI:"hide"});if(p&&p.then)p.then(function(){try{screen.orientation.lock("landscape").catch(function(){})}catch(e){}}).catch(function(){})}catch(e){}}
-  document.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest("button,.choice,.med"))fs()},true);
+  document.addEventListener("pointerup",function(e){if(e.target.closest&&e.target.closest("button,.choice,.med,canvas"))fs()},true);document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("button,.choice,.med,canvas"))fs()},true);
   document.addEventListener("keydown",fs,true);
 })();
 </script>
