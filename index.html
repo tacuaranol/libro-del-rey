@@ -2,6 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#7b0a18">
+<link rel="icon" href="icono192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>La espada en la piedra</title>
 <meta name="claude:search" content="Juego de lectura para niños que empiezan a leer, dibujado como un libro iluminado medieval. Cada día hay una aventura de la leyenda del rey Arturo en cinco niveles: lee frases, dichos y adivinanzas, colorea la miniatura del nivel, cruza un camino de plataformas con el troll del puente y gana objetos, armas y habilidades en la ficha del escudero.">
@@ -305,6 +309,7 @@ table.last td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:n
       </div>
     </div>
     <div id="tableTools">
+      <button class="soft" id="fsBtn" type="button">⛶ pantalla completa</button>
       <button class="soft openHero">el escudero</button>
       <details><summary>Ajustes (para papá)</summary>
         <label>Nombre del héroe<br><input id="nm" maxlength="14"></label>
@@ -3723,5 +3728,6 @@ window.__r = { drawScene, canvasOf, kit, inkKit, rose, leaf, spark, INK, drawAgu
 window.__game = { get st() { return st }, startAdventure, get i() { return i }, set i(v) { i = v }, get plan() { return plan }, platform, openHero };
 
 </script>
+<script>(function(){var b=document.getElementById("fsBtn");if(!b)return;var d=document.documentElement;if(!(d.requestFullscreen||d.webkitRequestFullscreen))b.hidden=true;function u(){b.hidden=!!(document.fullscreenElement||document.webkitFullscreenElement)}document.addEventListener("fullscreenchange",u);b.addEventListener("click",function(){var r=d.requestFullscreen||d.webkitRequestFullscreen;try{var p=r.call(d);if(p&&p.then)p.then(function(){try{screen.orientation.lock("landscape").catch(function(){})}catch(e){}}).catch(function(){})}catch(e){}})})();</script>
 </body>
 </html>
