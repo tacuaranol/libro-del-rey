@@ -65,6 +65,47 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .fork.off{opacity:.3}
 #toast{position:absolute;left:80px;width:840px;top:248px;text-align:center;font:700 26px Georgia,serif;color:#2b5d3a;opacity:0}
 #toast.go{animation:toast 2.4s}
+/* ===== novedades 31 dic ===== */
+#pE{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:110px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;background:#f3e6c4}
+#line.long{font-size:44px}
+#choices .coins{display:flex;flex-wrap:wrap;gap:4px;max-width:560px;font-size:46px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;line-height:1.1}
+#choices .coins i{font-style:normal}
+#choices .coins i.off{opacity:.25;filter:grayscale(1)}
+#choices .coins b{font:700 46px Andika,Georgia,serif;margin:0 10px}
+#tTold{font-size:34px;padding:18px 40px}
+#tTold:disabled{opacity:.35}
+.tellhelp{font:italic 26px Georgia,serif;color:#5a3a1e;max-width:420px}
+#pMap{position:absolute;left:50%;top:22px;transform:translateX(-50%);height:70px;padding:0 26px;border-radius:36px;border:4px solid #211d1e;background:#fbf3df;color:#7b0a18;font:400 30px "IM Fell English SC",Georgia,serif;box-shadow:inset 0 0 0 4px #c28b3d;z-index:2}
+#plat.talking #pMap{display:none}
+#pName input,#misionOv input{width:520px;height:96px;border-radius:20px;border:6px solid #c28b3d;outline:4px solid #211d1e;background:#fbf3df;font:700 52px Andika,Georgia,serif;text-align:center;color:#211d1e}
+#owlBtn{position:absolute;left:915px;top:380px;width:96px;height:96px;border-radius:50%;border:5px solid #c28b3d;outline:4px solid #211d1e;background:#fbf3df;font-size:58px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;z-index:3;animation:owlin 1.2s ease-out}
+#owlBtn.heard{background:#e6f2c8}
+#owlBtn::after{content:"saber más";position:absolute;left:50%;top:104px;transform:translateX(-50%);white-space:nowrap;font:400 22px "IM Fell English SC",Georgia,serif;color:#7b0a18}
+@keyframes owlin{0%{transform:translateY(-30px) rotate(-12deg);opacity:0}60%{transform:translateY(4px) rotate(4deg);opacity:1}100%{transform:none}}
+#introOv .plate,#misionOv .plate{max-width:1100px}
+#ioText{font:400 40px/1.35 Georgia,serif;color:#211d1e;font-style:italic;max-width:950px}
+#diario .plate{width:1480px;height:920px;max-width:none;padding:26px 34px;gap:14px;align-items:stretch;text-align:left}
+#diario .dtop{display:flex;align-items:center;gap:14px}
+#diario .dtop h1{font-size:50px;flex:1}
+#diario .tabs{display:flex;gap:10px;flex-wrap:wrap}
+#diario .tabs button{font:400 28px "IM Fell English SC",Georgia,serif;background:#fbf3df;color:#7b0a18;border:3px solid #211d1e;padding:8px 24px;border-radius:30px}
+#diario .tabs button.on{background:#7b0a18;color:#fbf3df}
+#dBody{flex:1;overflow-y:auto;padding:6px 10px 20px;display:flex;flex-wrap:wrap;gap:18px;align-content:flex-start;-webkit-overflow-scrolling:touch}
+#dBody .card{background:#fff8e9;border:3px solid #c28b3d;border-radius:12px;padding:16px 20px;width:430px;box-sizing:border-box;font:400 26px/1.3 Andika,Georgia,serif;color:#211d1e}
+#dBody .card.wide{width:100%}
+#dBody .card h3{margin:0 0 8px;font:400 34px "IM Fell English SC",Georgia,serif;color:#7b0a18;display:flex;align-items:center;gap:12px}
+#dBody .card h3 .em{font-size:54px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+#dBody .card p{margin:4px 0}
+#dBody .card .from{font:italic 20px Georgia,serif;color:#8a6a4a}
+#dBody textarea{width:100%;box-sizing:border-box;min-height:90px;border:3px solid #c28b3d;border-radius:10px;background:#fbf3df;font:400 28px Andika,Georgia,serif;padding:8px;color:#211d1e}
+#dBody .say{font-size:30px;border:3px solid #211d1e;background:#fbf3df;border-radius:30px;padding:4px 16px;margin-right:8px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+#dBody .say.done{background:#e6f2c8}
+#dBody .empty{font:italic 30px Georgia,serif;color:#8a6a4a;width:100%}
+#dBody .soft{font-size:26px;padding:8px 26px}
+.dBadge{display:inline-block;background:#c80919;color:#fff;border-radius:16px;padding:0 10px;font:700 20px Georgia,serif;margin-left:8px}
+#diario,#papaOv{z-index:60}#introOv,#misionOv{z-index:40}
+#papaOv textarea{width:1100px;height:520px;font:400 22px monospace}
+
 @keyframes toast{10%,75%{opacity:1}100%{opacity:0}}
 /* ---------- tarjetas y placas ---------- */
 .ovl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(42,26,16,.42);z-index:5}
@@ -252,6 +293,7 @@ table.last td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:n
     <button class="heroBtn openHero">⚔ el escudero</button>
     <canvas id="vine" width="900" height="130"></canvas>
     <div id="toast"></div>
+    <button id="owlBtn" hidden aria-label="El búho de Merlín">🦉</button>
     <div id="parch"><canvas id="parchBg" width="840" height="280"></canvas><div id="sent"></div></div>
     <p id="hint"></p>
     <button id="ready" hidden>¡YA LO LEÍ!</button>
@@ -266,10 +308,12 @@ table.last td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:n
     <canvas id="pc"></canvas>
     <div id="hearts"></div>
     <button id="psound" aria-label="Sonido">♪</button>
+    <button id="pMap" hidden>📜 el mapa</button>
+    <div id="pName" class="ovl" hidden><div class="plate"><div class="em">🐴</div><h1>Tu caballo no tiene nombre</h1><p>Es tu caballo blanco. ¿Cómo se llama?</p><input id="pNameIn" maxlength="14" autocomplete="off" spellcheck="false"><button class="big" id="pNameGo">¡Así se llama!</button></div></div>
     <div class="pad l"><button data-k="left" aria-label="Izquierda">◀</button><button data-k="right" aria-label="Derecha">▶</button></div>
     <div class="pad r"><button data-k="jump" class="jump" aria-label="Saltar">salta</button></div>
     <div id="talk" hidden>
-      <div class="portrait"><img id="pT" alt=""><img id="pA" alt="" hidden></div>
+      <div class="portrait"><img id="pT" alt=""><img id="pA" alt="" hidden><span id="pE" hidden></span></div>
       <div class="tbody"><div id="who"></div><div id="line"></div><div id="choices" hidden></div><button id="tnext">seguir ▸</button></div>
     </div>
     <div id="pintro" class="ovl" hidden><div class="plate">
@@ -284,13 +328,39 @@ table.last td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:n
     </div></div>
   </section>
 
+  <div id="introOv" class="ovl" hidden style="background:rgba(30,18,10,.82)"><div class="plate">
+    <div class="em">🦉📖</div><p class="top" id="ioTop"></p><h1 id="ioTitle"></h1>
+    <p id="ioText"></p>
+    <div class="row" style="display:flex;gap:24px"><button class="soft" id="ioAgain">🔊 otra vez</button><button class="big" id="ioGo">¡Empezar!</button></div>
+  </div></div>
+
+  <div id="misionOv" class="ovl" hidden><div class="plate">
+    <p class="top">Una misión del rey · en casa</p><div class="em" id="miEm"></div>
+    <p id="miText" style="font-size:40px;font-weight:700;max-width:950px"></p>
+    <div id="miIn" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center"></div>
+    <div style="display:flex;gap:24px"><button class="soft" id="miLater">más tarde</button><button class="big" id="miGo">¡Misión cumplida!</button></div>
+  </div></div>
+
+  <div id="diario" class="ovl" hidden><div class="plate">
+    <div class="dtop"><h1>📖 Mi diario de escudero</h1><button class="big" id="dClose">cerrar</button></div>
+    <div class="tabs" id="dTabs"></div>
+    <div id="dBody"></div>
+  </div></div>
+
+  <div id="papaOv" class="ovl" hidden><div class="plate">
+    <h1>Lo que escribió Agus</h1>
+    <p style="font-size:24px">Copiá esto y pegalo en el chat de Lucrecio: así Merlín contesta sus preguntas.</p>
+    <textarea id="papaTxt" readonly></textarea>
+    <div style="display:flex;gap:20px"><button class="soft" id="papaCopy">copiar</button><button class="big" id="papaClose">cerrar</button></div>
+  </div></div>
+
   <div id="lvcard" class="ovl" hidden><div class="plate">
     <div style="display:flex;gap:40px;align-items:center">
       <canvas id="lvScene" width="640" height="828" style="width:300px;height:388px;flex:none"></canvas>
       <div style="display:flex;flex-direction:column;gap:16px;align-items:center;max-width:620px">
         <div class="em" id="lvEm"></div><p class="top" id="lvNum"></p><h1 id="lvTit"></h1>
         <p id="lvAn" style="font-style:italic;color:#5a3a1e;font-size:34px"></p>
-    <div class="row"><button class="big" id="lvGo">¡Vamos!</button><button class="soft openHero">el escudero</button></div>
+    <div class="row"><button class="big" id="lvGo">¡Vamos!</button><button class="soft openHero">el escudero</button><button class="soft openDiario">mi diario</button></div>
       </div>
     </div>
   </div></div>
@@ -316,12 +386,14 @@ table.last td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:n
     </div>
     <div id="tableTools">
       <button class="soft" id="fsBtn" type="button">⛶ pantalla completa</button>
+      <button class="soft openDiario" id="dStart">mi diario</button>
       <button class="soft openHero">el escudero</button>
       <details><summary>Ajustes (para papá)</summary>
         <label>Nombre del héroe<br><input id="nm" maxlength="14"></label>
         <button class="papa" id="openStats" type="button">Ver progreso de lectura</button>
         <button class="papa" id="advUnlock" type="button">Desbloquear la siguiente aventura ya</button>
         <button class="papa" id="advReset" type="button">Reiniciar la aventura de hoy</button>
+        <button class="papa" id="papaOpen" type="button">Ver lo que escribió Agus (preguntas a Merlín, notas, misiones)</button>
       </details>
     </div>
   </div>
@@ -2908,11 +2980,12 @@ function startAdventure() {
   plan = advRows.map(r => r[0] === "Elige" || r[0] === "Consecuencia" ? [r[0] === "Elige" ? r[1] : "", ""] : [r[1], r[2], r[3], r[4]]);
   i = Math.min(st.adv.i || 0, plan.length); done = i; busy = false;
   drawVine(); drawScene(sceneDone(), L.tema != null ? L.tema : 0, "a" + st.adv.n + "l" + st.adv.nivel, null, false, L.esc); refreshMap();
-  if (i === 0) levelCard(L, () => round()); else round();
+  const go = () => { if (i === 0) levelCard(L, () => round()); else round() };
+  if (st.adv.nivel === 0 && i === 0 && !st.introVista[st.adv.n]) showIntro(go); else go();
 }
 function round() {
-  busy = false;
-  if (i >= plan.length) return advLevelEnd();
+  busy = false; $("owlBtn").hidden = true;
+  if (i >= plan.length) { stopVoice(); return advLevelEnd() }
   $("forks").hidden = true;
   if (advRows[i][0] === "Elige") return fork(advRows[i]);
   if (advRows[i][0] === "Consecuencia") {
@@ -2922,6 +2995,8 @@ function round() {
   const [t, ok, ...ds] = plan[i];
   const r = isR(plan[i]), meta = advRows[i], tp = meta ? meta[0] : "";
   sentence(t, meta);
+  const ow = owlOf(t);
+  if (ow) { const ob = $("owlBtn"); ob.hidden = false; ob.classList.toggle("heard", st.buhos.includes(ow.k)); ob.style.animation = "none"; void ob.offsetWidth; ob.style.animation = ""; hoot(); ob.onclick = () => { AC(); playVoice(`audio/buho-${ow.k}.mp3`); if (!st.buhos.includes(ow.k)) { st.buhos.push(ow.k); save() } ob.classList.add("heard") } }
   const H = { "Voz alta": "Léesela en voz alta a papá", Dicho: "Un dicho de los de antes", Moraleja: "Un dicho de los de antes", Pregunta: "Piensa en lo que pasó", Memoria: "¿Te acuerdas?", "Números": "Cuenta con calma", Conocimiento: "Para saber", Chiste: "Un chiste" };
   hint(H[tp] || (r ? "¡Adivinanza! Lee todo con calma" : "Lee la frase"), H[tp] || r ? "ok" : "");
   $("ready").textContent = tp === "Voz alta" ? "¡YA SE LA LEÍ!" : "¡YA LO LEÍ!";
@@ -3037,7 +3112,7 @@ function levelCard(L, next) {
   $("lvAn").textContent = L.an || ""; $("lvAn").hidden = !L.an;
   drawScene(N, L.tema != null ? L.tema : 0, "a" + st.adv.n + "l" + st.adv.nivel, $("lvScene"), true, L.esc);
   $("lvcard").hidden = false; tone(523, .2); tone(784, .3, .15);
-  $("lvGo").onclick = () => { $("lvcard").hidden = true; next() };
+  $("lvGo").onclick = () => { $("lvcard").hidden = true; maybeMision(next) };
 }
 
 /* ---------- la tapa del libro ---------- */
@@ -3107,6 +3182,134 @@ $("advUnlock").addEventListener("click", e => { const a = st.adv; if (ADV[a.n + 
 $("advReset").addEventListener("click", e => { st.adv.nivel = 0; st.adv.i = 0; st.adv.bag = []; st.adv.hecha = null; save(); e.target.textContent = "Aventura reiniciada ✓"; showStart() });
 $("nm").value = st.nombre;
 $("nm").addEventListener("input", e => { st.nombre = e.target.value.trim().toUpperCase() || "AGUSTÍN"; save() });
+/* ===================== novedades 31 dic: voz, búho, diario, misiones ===================== */
+const INTRO_TXT = {"10": "Dicen en Camelot: quien sirve sin quejarse, algún día será servido. Manos Bonitas lleva un año en la cocina... Pero hoy, una dama entra con mucha prisa. Escucha, escudero: algo está a punto de cambiar.", "11": "Es Navidad, y la nieve cubre las torres de Camelot. Mientras todos ríen junto al fuego, la puerta se abre... y entra algo verde. Muy verde. Recuerda, escudero: una promesa pesa más que un hacha.", "12": "En el bosque del oeste vive un chico que nunca ha visto un caballero. No sabe nada... y por eso lo pregunta todo. Escudero: quien pregunta, aprende. Ve con Gawain, y abre bien los ojos.", "13": "Una mañana de niebla, el lago se queda en silencio. Alguien viene por el camino, vestido de blanco... y no sabe su propio nombre. Escudero: a veces, para saber quién eres, hay que ganarlo.", "14": "Cuidado, escudero. No todo lo que brilla es oro... ni toda visita es amiga. Esta noche, alguien mira Excalibur con ojos de hielo. Mantén tu farol encendido.", "15": "Suenan las trompetas por todo el reino. Llegan caballeros del norte y del sur, con escudos de mil colores. Escudero: hoy aprenderás a reconocer a un amigo... aunque lleve el casco puesto."}, INTRO_GEN = "Pasa la página, escudero. Una nueva aventura te espera en el reino de Logres. Lee despacio... y escucha lo que el camino quiere contarte.";
+const OWLS = [{"k": "10a", "t": "Con la lluvia salen las salamandras, que respiran por la piel.", "title": "La salamandra", "txt": "La salamandra es un anfibio, como la rana. Nace en el agua, con branquias, igual que un pez. Luego le crecen las patas y sale a la tierra. Su piel tiene que estar siempre húmeda... por eso la verás en los días de lluvia."}, {"k": "10b", "t": "A mediodía, el sol está en lo más alto del cielo.", "title": "La sombra del mediodía", "txt": "¿Sabes por qué al mediodía tu sombra es tan pequeña? Porque el sol está en lo más alto, casi encima de tu cabeza. Por la mañana y por la tarde, el sol está bajo... y las sombras se estiran, largas, largas, como gigantes."}, {"k": "11a", "t": "En invierno, el armiño cambia su pelo marrón por blanco.", "title": "El armiño", "txt": "El armiño es pequeño y muy rápido. En verano es marrón, como la tierra. Pero cuando llega el invierno a las montañas, su pelo se vuelve blanco como la nieve... menos la punta de la cola, que sigue negra. Así, en la nieve, casi nadie lo ve."}, {"k": "11b", "t": "Esa noche nieva, y cada copo tiene seis puntas.", "title": "El copo de nieve", "txt": "Mira un copo de nieve de cerca: tiene seis puntas. Se forma muy alto, en las nubes, cuando el agua se congela alrededor de una motita de polvo. Y dicen que no hay dos copos iguales... cada uno cae con su propio dibujo."}, {"k": "12a", "t": "Perceval cuenta: la ardilla esconde bellotas para el invierno.", "title": "La ardilla", "txt": "La ardilla esconde bellotas por todo el bosque, una aquí, otra allá. En invierno vuelve a buscarlas... pero se olvida de algunas. Y de esas bellotas olvidadas, con los años, nacen robles nuevos. Una ardilla despistada planta un bosque."}, {"k": "12b", "t": "Merlín cuenta: la cota de malla tiene miles de anillos de hierro.", "title": "La cota de malla", "txt": "La cota de malla se hacía a mano, anillo por anillo. Cada anillo de hierro se enganchaba con otros cuatro. Un herrero podía pasar semanas haciendo una sola. Era fuerte contra los cortes... pero pesaba como un niño pequeño sobre los hombros."}, {"k": "13a", "t": "Merlín enseña: la quintana es un muñeco que gira con un escudo.", "title": "La quintana", "txt": "La quintana era un poste con un brazo que giraba. En una punta, un escudo. En la otra, un saco de arena. Si el jinete golpeaba mal el escudo, el brazo giraba... y el saco le daba en la espalda. Así aprendían a ser rápidos y certeros."}, {"k": "13b", "t": "Merlín cuenta: los músculos se hacen fuertes cuando se usan.", "title": "Los músculos", "txt": "Tus músculos tiran de tus huesos para moverte. Cuando los usas mucho, corriendo, saltando, trepando, se vuelven más fuertes. Y cuando descansas y duermes... es cuando de verdad crecen. Por eso los caballeros también dormían bien."}, {"k": "14a", "t": "Merlín enseña: los búhos ven muy bien en la oscuridad.", "title": "El búho", "txt": "¿Hablan de mí? Mis ojos son enormes y atrapan la poca luz de la noche. No puedo moverlos, así que giro la cabeza... muchísimo, casi hasta mirar hacia atrás. Y mis plumas son tan suaves que vuelo sin hacer ningún ruido."}, {"k": "14b", "t": "Merlín enseña: el buen acero mantiene el filo mucho tiempo.", "title": "El acero", "txt": "El acero es hierro con un poquito de carbón. El herrero lo calienta al rojo, lo golpea, y luego lo mete de golpe en agua fría... ¡fsssss! Así se vuelve duro. Una espada bien hecha guarda su filo mucho tiempo."}, {"k": "15a", "t": "En los escudos, el rojo se llama gules y el azul, azur.", "title": "Los colores de los escudos", "txt": "Los escudos tienen su propio idioma: la heráldica. El rojo se llama gules. El azul, azur. El verde, sinople. El negro, sable. Y el oro y la plata son los metales. Una regla antigua dice: nunca pongas color sobre color... para que se vea de lejos."}, {"k": "15b", "t": "El arco iris sale cuando hay sol y lluvia a la vez.", "title": "El arco iris", "txt": "Para ver un arco iris, ponte de espaldas al sol, mirando hacia la lluvia. La luz entra en cada gotita y se abre en colores: rojo, naranja, amarillo, verde, azul, añil y violeta. Siempre en ese orden... con el rojo arriba."}];
+const owlOf = t => OWLS.find(o => o.t === t);
+for (const k of ["buhos", "notas", "preguntas"]) if (!Array.isArray(st[k])) st[k] = [];
+for (const k of ["misiones", "introVista", "notasBestia", "respVistas"]) if (!st[k] || typeof st[k] !== "object") st[k] = {};
+let voice = null;
+function playVoice(src, onEnd) {
+  try { if (voice) { voice.onended = null; voice.pause() } } catch (e) {}
+  try { voice = new Audio(src); voice.onended = () => { voice = null; if (onEnd) onEnd() }; const pr = voice.play(); if (pr && pr.catch) pr.catch(() => {}) } catch (e) { voice = null }
+}
+function stopVoice() { try { if (voice) { voice.onended = null; voice.pause() } } catch (e) {} voice = null }
+const hoot = () => { tone(392, .35, 0, "sine", .12); tone(330, .5, .38, "sine", .12) };
+
+/* ---- la intro de cada aventura, leída por Merlín ---- */
+function showIntro(next) {
+  const n = st.adv.n + 1, A = advNow(), own = INTRO_TXT[n];
+  const src = own ? `audio/intro-a${n}.mp3` : "audio/intro-gen.mp3";
+  $("ioTop").textContent = "Aventura " + n; $("ioTitle").textContent = A.titulo; $("ioText").textContent = own || INTRO_GEN;
+  $("introOv").hidden = false; playVoice(src);
+  $("ioAgain").onclick = () => playVoice(src);
+  $("ioGo").onclick = () => { stopVoice(); $("introOv").hidden = true; st.introVista[st.adv.n] = 1; save(); next() };
+}
+
+/* ---- misiones de casa: balanza y reloj ---- */
+const MISIONES = [
+  { t: "Pesa una manzana en la balanza. ¿Cuántos gramos pesa?", k: "num", u: "gramos", e: "🍎⚖️" },
+  { t: "Mira el reloj de casa. ¿Qué hora es?", k: "txt", e: "🕰️" },
+  { t: "¿Qué pesa más: un plátano o una naranja? Adivina primero, y después pésalos.", k: "opt", o: ["🍌 el plátano", "🍊 la naranja"], e: "🍌⚖️🍊" },
+  { t: "Pesa tu zapato. ¿Pesa más o menos de 500 gramos?", k: "opt", o: ["más de 500", "menos de 500"], e: "👟⚖️" },
+  { t: "Pon cucharas en la balanza hasta llegar a 100 gramos. ¿Cuántas cucharas hacen falta?", k: "num", u: "cucharas", e: "🥄⚖️" },
+  { t: "Pregunta a papá a qué hora se cena hoy. Cuando el reloj marque esa hora, ¡avisa a todos!", k: "ok", e: "🕰️🍽️" },
+  { t: "Pesa un vaso vacío. Después llénalo de agua y pésalo otra vez. ¿Cuánto pesa el agua?", k: "num", u: "gramos", e: "🥛⚖️" },
+  { t: "Mira el reloj. ¿Cuántos minutos faltan para la hora en punto?", k: "num", u: "minutos", e: "🕰️" },
+  { t: "Busca algo que pese casi un kilo. ¿Qué encontraste?", k: "txt", e: "⚖️❓" },
+  { t: "Cuando la aguja larga llegue al 12, dile a papá qué hora es.", k: "ok", e: "🕛" },
+];
+function maybeMision(next) {
+  const n = st.adv.n;
+  if (st.adv.nivel !== 2 || st.misiones[n]) return next();
+  const M = MISIONES[n % MISIONES.length];
+  $("miEm").textContent = M.e; $("miText").textContent = M.t;
+  let val = "";
+  const box = $("miIn"); box.innerHTML = "";
+  if (M.k === "num" || M.k === "txt") { box.innerHTML = `<input id="miVal" ${M.k === "num" ? 'inputmode="numeric"' : ""} autocomplete="off" maxlength="20">` + (M.u ? `<span style="font-size:36px">${M.u}</span>` : ""); $("miVal").oninput = e => val = e.target.value.trim(); $("miVal").onkeydown = e => e.stopPropagation() }
+  else if (M.k === "opt") M.o.forEach(o => { const b = document.createElement("button"); b.className = "soft"; b.textContent = o; b.onclick = () => { val = o; box.querySelectorAll("button").forEach(x => x.style.background = ""); b.style.background = "#e6f2c8" }; box.appendChild(b) });
+  $("misionOv").hidden = false; appear();
+  $("miGo").onclick = () => { if ((M.k === "num" || M.k === "txt" || M.k === "opt") && !val) { const f = $("miVal") || box; f.classList.add("no"); setTimeout(() => f.classList.remove("no"), 500); return } st.misiones[n] = { d: today(), t: M.t, r: val || "hecho" }; save(); $("misionOv").hidden = true; fanfare(); toast("¡Misión cumplida! " + M.e); next() };
+  $("miLater").onclick = () => { $("misionOv").hidden = true; next() };
+}
+
+/* ---- el diario: bestiario, lo que aprendí, mis notas y preguntas a Merlín ---- */
+const BESTIAS = [["lagartij", "La lagartija", "🦎"], ["salamandr", "La salamandra", "🦎"], ["rana", "La rana", "🐸"], ["tortug", "La tortuga", "🐢"], ["serpient", "La serpiente", "🐍"], ["insecto", "Los insectos", "🐜"], ["araña", "La araña", "🕷️"], ["oveja", "La oveja", "🐑"], ["mariquit", "La mariquita", "🐞"], ["ciervo", "El ciervo", "🦌"], ["zorro", "El zorro", "🦊"], ["grifo", "El grifo", "🦅"], ["buey", "El buey", "🐂"], ["abeja", "La abeja", "🐝"], ["avispa", "La avispa", "🐝"], ["murciélago", "El murciélago", "🦇"], ["mosquito", "El mosquito", "🦟"], ["golondrina", "La golondrina", "🐦"], ["erizo", "El erizo", "🦔"], ["luciérnaga", "La luciérnaga", "✨"], ["caracol", "El caracol", "🐌"], ["armiño", "El armiño", "🤍"], ["ardilla", "La ardilla", "🐿️"], ["carpintero", "El pájaro carpintero", "🐦"], ["búho", "El búho", "🦉"], ["caballo", "El caballo", "🐴"]];
+const MITICAS = [
+  { an: 5, n: "La Bestia Ladradora", e: "🐉", t: ["Tiene cabeza de serpiente, cuerpo de leopardo, patas de ciervo y cola de león.", "Ladraba porque tenía sed y no encontraba agua."] },
+  { an: 1, n: "El dragón", e: "🐉", t: ["Vive donde hace frío y sabe que el frío viene del norte."] },
+  { an: -1, n: "El troll del puente", e: "🌉", t: ["Vive bajo el puente y no deja pasar a nadie sin una prueba.", "Le encantan las adivinanzas… y los chistes."] },
+];
+const cleanFact = t => { let x = t.replace(/^[A-ZÁÉÍÓÚÑa-záéíóúñ ]{2,30} (cuenta|enseña|explica|recuerda|dice|avisa):\s*/, ""); if (x === x.toUpperCase()) x = x.charAt(0) + x.slice(1).toLowerCase(); return x.charAt(0).toUpperCase() + x.slice(1) };
+function learned() {
+  const out = [];
+  ADV.forEach((A, an) => { if (an > st.adv.n) return; A.niveles.forEach((Lv, ln) => { if (an === st.adv.n && !st.adv.hecha && ln >= st.adv.nivel) return; Lv.r.forEach(r => { if (r[0] === "Conocimiento") out.push({ t: r[1], f: cleanFact(r[1]), a: an }) }) }) });
+  return out;
+}
+let RESP = {};
+try { fetch("respuestas.json?v=" + Date.now()).then(r => r.ok ? r.json() : {}).then(j => { RESP = j || {}; badge() }).catch(() => {}) } catch (e) {}
+const normQ = q => q.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9ñ ]/g, "").replace(/\s+/g, " ").trim();
+const respOf = P => RESP[P.id] || RESP[normQ(P.q)] || null;
+function badge() { const nNew = st.preguntas.filter(P => respOf(P) && !st.respVistas[P.id]).length; document.querySelectorAll(".openDiario").forEach(b => { b.innerHTML = "mi diario" + (nNew ? ` <span class="dBadge">🦉 ${nNew}</span>` : "") }) }
+let dTab = "bestias";
+function openDiario(tab) {
+  if (tab) dTab = tab;
+  const T = [["bestias", "🐾 Bestiario"], ["saberes", "🦉 Lo que aprendí"], ["notas", "✏️ Mis notas"], ["merlin", "🧙 Preguntas a Merlín"]];
+  $("dTabs").innerHTML = ""; T.forEach(([k, l]) => { const b = document.createElement("button"); b.textContent = l; if (k === dTab) b.className = "on"; b.onclick = () => openDiario(k); $("dTabs").appendChild(b) });
+  const B = $("dBody"); B.innerHTML = ""; B.scrollTop = 0;
+  const card = (cls) => { const c = document.createElement("div"); c.className = "card" + (cls ? " " + cls : ""); B.appendChild(c); return c };
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const owlBtnFor = f => { const o = owlOf(f.t); if (!o) return ""; return `<button class="say${st.buhos.includes(o.k) ? " done" : ""}" data-owl="${o.k}">🦉🔊</button>` };
+  const L = learned();
+  if (dTab === "bestias") {
+    const seen = [];
+    MITICAS.forEach(m => { if (m.an <= st.adv.n) seen.push({ n: m.n, e: m.e, f: m.t.map(t => ({ f: t, t })) }) });
+    BESTIAS.forEach(([k, n, e]) => { const fs = L.filter(x => x.t.toLowerCase().includes(k)); if (fs.length) seen.push({ n, e, f: fs }) });
+    seen.forEach(b => {
+      const c = card();
+      c.innerHTML = `<h3><span class="em">${b.e}</span>${esc(b.n)}</h3>` + b.f.map(x => `<p>${owlBtnFor(x)}${esc(x.f)}</p>`).join("") + `<p class="from">Mis notas:</p><textarea data-b="${esc(b.n)}" placeholder="Lo que yo sé…">${esc(st.notasBestia[b.n] || "")}</textarea>`;
+    });
+    if (!seen.length) card("wide").innerHTML = `<p class="empty">Todavía no hay bestias en tu diario. ¡Sigue la aventura!</p>`;
+  } else if (dTab === "saberes") {
+    const other = L.filter(x => !BESTIAS.some(([k]) => x.t.toLowerCase().includes(k)));
+    const by = {}; other.forEach(x => (by[x.a] = by[x.a] || []).push(x));
+    Object.keys(by).sort((a, b) => b - a).forEach(a => { const c = card(); c.innerHTML = `<h3>${esc(ADV[a].titulo)}</h3><p class="from">Aventura ${+a + 1}</p>` + by[a].map(x => `<p>${owlBtnFor(x)}• ${esc(x.f)}</p>`).join("") });
+    if (!other.length) card("wide").innerHTML = `<p class="empty">Aquí irá todo lo que aprendas en el camino.</p>`;
+  } else if (dTab === "notas") {
+    const c = card("wide");
+    c.innerHTML = `<h3>✏️ Escribe algo que aprendiste hoy</h3><textarea id="dNew" placeholder="Hoy aprendí que…"></textarea><p style="margin-top:10px"><button class="soft" id="dSave">guardar en mi diario</button></p>`;
+    $("dSave").onclick = () => { const v = $("dNew").value.trim(); if (!v) return; st.notas.push({ d: today(), t: v }); save(); ding(); openDiario("notas") };
+    st.notas.slice().reverse().forEach(n => { const c2 = card(); c2.innerHTML = `<p class="from">${esc(n.d)}</p><p>${esc(n.t)}</p>` });
+  } else {
+    const c = card("wide");
+    c.innerHTML = `<h3>🧙 ¿Qué quieres preguntarle a Merlín?</h3><p class="from">Merlín es muy sabio, pero piensa despacio: la respuesta llega otro día, por el búho.</p><textarea id="mQ" placeholder="Merlín, ¿por qué…?"></textarea><p style="margin-top:10px"><button class="soft" id="mGo">enviar con el búho 🦉</button></p>`;
+    $("mGo").onclick = () => { const v = $("mQ").value.trim(); if (!v) return; st.preguntas.push({ id: String(Date.now()), d: today(), q: v }); save(); hoot(); openDiario("merlin") };
+    st.preguntas.slice().reverse().forEach(P => {
+      const R = respOf(P), c2 = card("wide");
+      c2.innerHTML = `<p class="from">${esc(P.d)} · tu pregunta</p><p><b>${esc(P.q)}</b></p>` + (R ? `<p>${R.audio ? `<button class="say" data-src="${esc(R.audio)}">🧙🔊</button>` : ""}${esc(R.a)}</p>` : `<p class="from">🦉 El búho se llevó tu pregunta. Merlín está pensando…</p>`);
+      if (R && !st.respVistas[P.id]) { st.respVistas[P.id] = 1; save() }
+    });
+    badge();
+  }
+  B.querySelectorAll("[data-owl]").forEach(b => b.onclick = () => { const k = b.dataset.owl; playVoice(`audio/buho-${k}.mp3`); if (!st.buhos.includes(k)) { st.buhos.push(k); save() } b.classList.add("done") });
+  B.querySelectorAll("[data-src]").forEach(b => b.onclick = () => playVoice(b.dataset.src));
+  B.querySelectorAll("textarea[data-b]").forEach(t => { t.onchange = t.oninput = () => { st.notasBestia[t.dataset.b] = t.value; save() } });
+  B.querySelectorAll("textarea,input").forEach(t => t.addEventListener("keydown", e => e.stopPropagation()));
+  $("diario").hidden = false;
+}
+document.querySelectorAll(".openDiario").forEach(b => b.addEventListener("click", () => { AC(); openDiario() }));
+$("dClose").onclick = () => { stopVoice(); $("diario").hidden = true; badge() };
+$("papaOpen").onclick = () => {
+  const lines = ["PREGUNTAS PARA MERLÍN"]; st.preguntas.forEach(P => lines.push(`[${P.id}] (${P.d}) ${P.q}${respOf(P) ? "  ✓ respondida" : ""}`));
+  lines.push("", "MISIONES"); Object.entries(st.misiones).forEach(([n, m]) => lines.push(`A${+n + 1} (${m.d}) ${m.t} → ${m.r}`));
+  lines.push("", "NOTAS DEL DIARIO"); st.notas.forEach(n => lines.push(`(${n.d}) ${n.t}`)); Object.entries(st.notasBestia).forEach(([b, t]) => { if (t.trim()) lines.push(`${b}: ${t}`) });
+  lines.push("", `Caballo: ${st.caballoNombre || "(sin nombre)"} · Chistes y adivinanzas al troll: ${st.trollRisas || 0} · Búhos escuchados: ${st.buhos.length}`);
+  $("papaTxt").value = lines.join("\n"); $("papaOv").hidden = false;
+};
+$("papaCopy").onclick = () => { const t = $("papaTxt"); t.select(); try { navigator.clipboard.writeText(t.value).then(() => { $("papaCopy").textContent = "copiado ✓" }).catch(() => { document.execCommand("copy"); $("papaCopy").textContent = "copiado ✓" }) } catch (e) { document.execCommand("copy") } };
+$("papaClose").onclick = () => { $("papaOv").hidden = true; $("papaCopy").textContent = "copiar" };
+badge();
+
 
 /* ---------- final de aventura: el tapiz ---------- */
 function tapiz() {
@@ -3427,7 +3630,8 @@ const PL = (() => {
   /* ---------- estado del nivel ---------- */
   let ride = false, maxLives = 5, LEN, map, R, B, TROLL, GOAL_X, LVL, tema, item, onDone, P, spawn, keys, jumpHeld, mode, camX, tick, got, parts, lives, raf = 0, last = 0, acc = 0, rid, talkI, talkTimer, storm;
   function rng(seed) { let s = hash(String(seed)); return () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296 }
-  function buildRide(seed) {
+  let signTile = 0;
+  function buildRide(seed, extra) {
     const r = rng(seed);
     map = Array.from({ length: ROWS }, () => Array(90).fill(" "));
     R = []; B = [];
@@ -3435,11 +3639,19 @@ const PL = (() => {
     const water = (x0, x1) => { for (let x = x0; x <= x1; x++) map[G + 1][x] = "~" };
     let x = 0; ground(0, 11); x = 12;
     for (let s = 0; s < 9; s++) {
+      if (s === 6) signTile = x;
       const kind = s % 3;
       if (kind === 0) { water(x, x + 1); R.push([x + 1, G - 3]); x += 2 }
       else if (kind === 1) { const len = 5 + Math.floor(r() * 3); ground(x, x + len - 1); map[G - 1][x + 2] = "s"; R.push([x + 2.5, G - 4]); x += len }
       else { const len = 5 + Math.floor(r() * 3); ground(x, x + len - 1); if (s > 2) B.push(x + len - 2); R.push([x + 1, G - 2], [x + 3, G - 2]); x += len }
       if (kind === 0) { const len = 4 + Math.floor(r() * 2); ground(x, x + len - 1); x += len }
+    }
+    if (extra) for (let s = 0; s < 7; s++) {
+      /* el camino secreto: más agua, más rosas */
+      water(x, x + 1); R.push([x + 1, G - 4]); x += 2;
+      const len = 5 + Math.floor(r() * 3); ground(x, x + len - 1);
+      if (s % 2) { map[G - 1][x + 2] = "s"; R.push([x + 2.5, G - 4]) } else R.push([x + 1, G - 2], [x + 3, G - 2], [x + 4, G - 3]);
+      x += len;
     }
     ground(x, x + 12); LEN = x + 13;
     for (const row of map) row.length = LEN;
@@ -3517,6 +3729,7 @@ const PL = (() => {
     if (dx > 0) { const tx = Math.floor((P.x + P.w) / TS); for (let ty = top; ty <= bot; ty++) if (solidAt(tx, ty) && map[ty][tx] !== "=") { P.x = tx * TS - P.w - 0.01; P.vx = 0 } }
     else if (dx < 0) { const tx = Math.floor(P.x / TS); for (let ty = top; ty <= bot; ty++) if (solidAt(tx, ty) && map[ty]?.[tx] !== "=") { P.x = (tx + 1) * TS; P.vx = 0 } }
     if (TROLL.state !== "gone" && TROLL.state !== "leaving" && P.x + P.w > TROLL.x - 20) P.x = TROLL.x - 20 - P.w;
+    if (SP && SP.type === "door" && !SP.done && P.x + P.w > SP.x - 30) { P.x = SP.x - 30 - P.w; if (P.vx > 0) P.vx = 0 }
   }
   function moveY(dy) {
     const prev = P.y + P.h; P.y += dy; P.onGround = false;
@@ -3562,7 +3775,8 @@ const PL = (() => {
           }
         } else if (b.state === "flip") { b.vy += 0.4; b.y += b.vy; b.x += 1.5; if (b.y > VH + 60) b.state = "gone" }
       }
-      if (TROLL.state === "guard" && P.x > TROLL.x - 170 && P.onGround) startTalk();
+      specialStep();
+      if (TROLL.state === "guard" && P.x > TROLL.x - 170 && P.onGround && mode === "play") startTalk();
       if (P.x + P.w > GOAL_X + 30 && P.x < GOAL_X + 110) winLevel();
     }
     if (TROLL.state === "leaving") {
@@ -3590,6 +3804,7 @@ const PL = (() => {
     ctx.strokeStyle = "rgba(255,251,238,.85)"; ctx.lineWidth = 2.4; ctx.beginPath();
     for (let x = 0; x < LEN; x++) if (map[G + 1][x] === "~") for (let j = 0; j < 2; j++) { const px = x * TS + j * 24 + ((tick * 0.3 + x * 13) % 24) - cx, py = (G + 1) * TS + 26 + ((x + j) % 3) * 16; ctx.moveTo(px, py); ctx.lineTo(px + 12, py - 1) }
     ctx.stroke();
+    specialDraw(cx);
     // el objeto del nivel espera al final
     if (mode !== "won") {
       const gx = GOAL_X + 20 - cx, gy = G * TS - 70 + Math.sin(tick / 20) * 5;
@@ -3650,6 +3865,202 @@ const PL = (() => {
   }
   function drawHearts() {
     $("hearts").innerHTML = Array.from({ length: maxLives }, (_, n) => `<i class="${n < lives ? "on" : ""}">♥</i>`).join("");
+  }
+
+
+  /* ---------- desafíos del camino (uno por nivel): puerta, cofre, mapa, atajo ---------- */
+  let SP = null, lvIdx = 0;
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const DOORW = [["LLAVE", "🔑"], ["CORONA", "👑"], ["ESCUDO", "🛡️"], ["BOSQUE", "🌲"], ["CABALLO", "🐴"], ["DRAGÓN", "🐉"], ["ESTRELLA", "⭐"], ["CASTILLO", "🏰"], ["MANZANA", "🍎"], ["LECHUZA", "🦉"], ["CAMPANA", "🔔"], ["TORMENTA", "⛈️"], ["MARIPOSA", "🦋"], ["ARDILLA", "🐿️"], ["CABALLERO", "🛡️"], ["TESORO", "💰"]];
+  const LANDS = [["el árbol grande", "🌳"], ["la seta roja", "🍄"], ["la flor amarilla", "🌻"], ["el pino", "🌲"]];
+  const ATAJOS = {
+    10: ["Detrás de la torre, un camino de piedras rojas lleva hasta un jardín donde duermen tres dragones pequeños.", "¿Qué duerme en el jardín?", "🐉🐉🐉", "🐴🐴🐴", "🦉🦉🦉"],
+    11: ["Si sigues las huellas del zorro por la nieve, llegarás a una cueva de hielo que brilla como una estrella.", "¿Qué huellas hay que seguir?", "🦊❄️", "🐻🌲", "🐟🌊"],
+    12: ["Por el sendero del oeste, entre robles y helechos, una ardilla te enseña dónde esconde sus bellotas de oro.", "¿Quién te enseña el escondite?", "🐿️🌰", "🦊🍇", "🐻🍯"],
+    13: ["Junto a la orilla del lago, una barca blanca te espera para cruzar la niebla hasta una isla secreta.", "¿Cómo se cruza la niebla?", "🛶🏝️", "🐴🏰", "🐉🔥"],
+    14: ["Por el camino de las piedras dormidas, un búho blanco vuela delante de ti y te guía en la oscuridad.", "¿Quién te guía?", "🦉🌙", "🐺🌲", "🐟🌊"],
+    15: ["Detrás de las gradas del torneo, un pasillo de banderas de colores lleva hasta la tienda de los mercaderes.", "¿Adónde lleva el pasillo?", "🚩⛺", "🐉🏔️", "🛶🌊"],
+  };
+  const ATAJO_GEN = [
+    ["Si cruzas el puente de madera sin mirar atrás, el bosque se abre y aparece un camino lleno de rosas.", "¿Qué aparece al cruzar?", "🌹🌹", "🐉🐉", "🍞🍞"],
+    ["Bajo la luna llena, las piedras del río se encienden una a una para enseñarte el camino de vuelta.", "¿Qué se enciende?", "🪨✨", "🌳🔥", "🐟💤"],
+    ["Al final de la colina, un viejo molino gira despacio y detrás de él empieza un sendero escondido.", "¿Qué hay detrás del molino?", "🛤️", "🐉", "🏰"],
+  ];
+  function chestQ() {
+    const sum = st.adv.n % 2 === 0;
+    let a, b, ok, q;
+    if (sum) { a = rnd(4, 8); b = rnd(2, 6); ok = a + b; q = `Dentro del cofre hay ${a} monedas.\nAgustín mete ${b} más.\n¿Cuántas hay ahora?` }
+    else { a = rnd(8, 13); b = rnd(2, 6); ok = a - b; q = `En el cofre hay ${a} monedas.\nUna urraca se lleva ${b}.\n¿Cuántas quedan?` }
+    const set = new Set([ok]); for (const d of [1, -1, 2, -2, 3]) if (set.size < 3 && ok + d > 0) set.add(ok + d);
+    return { q, a, b, sum, ok: String(ok), opts: [...set].map(String) };
+  }
+  function mapText(L3, ok) {
+    const d = st.adv.n % 3;
+    if (d === 0) return `El tesoro está junto a ${L3[ok][0]}.`;
+    if (d === 1) return `El tesoro no está junto a ${L3[(ok + 1) % 3][0]}.\nEstá junto a ${L3[ok][0]}.`;
+    return `Cuenta las marcas del camino.\nEl tesoro está en la ${["primera", "segunda", "tercera"][ok]}.`;
+  }
+  function makeSpecial(lvIndex) {
+    SP = null; $("pMap").hidden = true;
+    if (ride) { SP = { type: "atajo", x: signTile * TS, done: false }; return }
+    const lim = Math.floor(TROLL.x / TS) - 6, gt = [];
+    for (let x = 6; x < lim; x++) if ([-3, -2, -1, 0, 1, 2].every(d => map[G][x + d] === "#" && map[G - 1][x + d] === " " && map[G - 2][x + d] === " " && map[G - 3][x + d] === " ")) gt.push(x);
+    if (gt.length < 3) return;
+    const at = f => gt[Math.min(gt.length - 1, Math.max(0, Math.floor(gt.length * f)))];
+    if (lvIndex === 0) { const [w, e] = DOORW[st.adv.n % DOORW.length]; SP = { type: "door", x: at(0.45) * TS + TS / 2, w, e, done: false, open: 0 } }
+    else if (lvIndex === 1) SP = Object.assign({ type: "chest", x: at(0.5) * TS + TS / 2, done: false, tries: 0, open: 0 }, chestQ());
+    else if (lvIndex === 2) {
+      const L3 = shuffle(LANDS).slice(0, 3), xs = [at(0.12), at(0.5), at(0.88)], ok = Math.floor(Math.random() * 3);
+      SP = { type: "map", spots: L3.map((l, j) => ({ n: l[0], e: l[1], x: xs[j] * TS + TS / 2, tried: false })), ok, done: false, text: mapText(L3, ok) };
+      $("pMap").hidden = false;
+    }
+  }
+  function box(who, emoji, text, long) {
+    mode = "talk"; keys.left = keys.right = false; P.vx = 0; jumpHeld = false;
+    TALK = []; talkI = 0; afterTalk = null;
+    $("talk").hidden = false; $("plat").classList.add("talking");
+    $("pT").hidden = true; $("pA").hidden = true; $("pE").hidden = false; $("pE").textContent = emoji;
+    $("who").textContent = who; $("line").textContent = text; $("line").classList.toggle("long", !!long);
+    $("choices").hidden = true; $("choices").innerHTML = ""; $("tnext").hidden = true; play("blip");
+  }
+  function boxNext(label, ms, fn) { const b = $("tnext"); b.textContent = label; b.hidden = false; gate(b, ms); afterTalk = fn }
+  function closeBox() { $("talk").hidden = true; $("plat").classList.remove("talking"); $("pE").hidden = true; $("line").classList.remove("long"); $("tnext").textContent = "seguir ▸"; mode = "play"; afterTalk = null; last = performance.now() }
+  const logChal = (tipo, frase, err) => { if (window.__plog) window.__plog({ tipo, frase, errores: err || 0 }) };
+  function doorTalk() {
+    box("La puerta", "🚪", "Una puerta con candado de letras.\nEscribe la palabra y se abrirá:");
+    const c = $("choices"); c.hidden = false; c.classList.remove("locked");
+    c.innerHTML = `<span class="temoji">${SP.e}</span><span style="font:700 60px Andika,Georgia,serif;letter-spacing:6px">${SP.w}</span><input id="tword" autocomplete="off" spellcheck="false" maxlength="12"><button id="tgo">¡Listo!</button>`;
+    const inp = $("tword"), target = plainUp(SP.w); let err = 0;
+    const check = () => { const v = plainUp(inp.value); if (v === target) { play("win"); SP.done = true; SP.open = 1; closeBox(); burst(SP.x, G * TS - 70, "#e3b04a", 22); logChal("camino puerta", SP.w, err) } else if (v.length >= target.length) { err++; play("no"); $("line").textContent = "Mmm, no es esa. Mira bien las letras:\n" + SP.w; inp.value = ""; inp.classList.remove("bien"); inp.focus() } };
+    inp.oninput = () => { const v = plainUp(inp.value); inp.classList.toggle("bien", target.startsWith(v) && v.length > 0) };
+    inp.onkeydown = e => { e.stopPropagation(); if (e.key === "Enter") check() };
+    $("tgo").onclick = check; setTimeout(() => inp.focus(), 50);
+  }
+  function chestTalk() {
+    box("El cofre", "🔒", "Un cofre con candado de números.\n" + SP.q);
+    const c = $("choices"); c.hidden = false;
+    const coins = SP.sum ? `${"<i>🪙</i>".repeat(SP.a)}<b>+</b>${"<i>🪙</i>".repeat(SP.b)}` : "<i>🪙</i>".repeat(SP.a - SP.b) + "<i class='off'>🪙</i>".repeat(SP.b);
+    const opts = okPlace(SP.ok, SP.opts.filter(o => o !== SP.ok));
+    c.innerHTML = `<div class="cwait"></div><div class="coins">${coins}</div>` + opts.map((e, n) => `<button class="choice num" data-k="${n + 1}" data-ok="${e === SP.ok ? 1 : 0}">${e}</button>`).join("");
+    c.classList.add("locked"); c.querySelector(".cwait").style.setProperty("--d", "4000ms");
+    clearTimeout(talkTimer); talkTimer = setTimeout(() => c.classList.remove("locked"), 4000);
+    c.querySelectorAll(".choice").forEach(b => b.onclick = () => {
+      if (c.classList.contains("locked")) return;
+      if (b.dataset.ok === "1") {
+        play("win"); SP.done = true; SP.open = 1; logChal("camino cofre", SP.q.replace(/\n/g, " "), SP.tries);
+        box("El cofre", "💰", `¡Clic! El cofre se abre.\n¡${SP.ok} monedas brillantes!`);
+        for (let n = 0; n < 4; n++) setTimeout(() => burst(SP.x, G * TS - 60, ["#e3b04a", "#f3dca0"][n % 2], 14), n * 150);
+        boxNext("seguir ▸", 1500, closeBox);
+      } else {
+        SP.tries++; play("no"); b.classList.add("shake"); setTimeout(() => b.classList.remove("shake"), 400);
+        $("line").textContent = SP.tries >= 2 ? "Cuenta las monedas con el dedo, una por una.\n" + SP.q : "Mmm, no. ¡Cuenta otra vez!\n" + SP.q;
+      }
+    });
+  }
+  function mapTalk() {
+    box("El mapa del tesoro", "📜", SP.text);
+    boxNext("¡Ya lo leí! ▸", 3500, closeBox);
+  }
+  function spotCheck(sp, j) {
+    sp.tried = true;
+    if (j === SP.ok) {
+      SP.done = true; play("win"); logChal("camino mapa", SP.text.replace(/\n/g, " "), SP.spots.filter(x => x.tried).length - 1);
+      for (let n = 0; n < 5; n++) setTimeout(() => burst(sp.x, G * TS - 40, ["#e3b04a", "#c80919", "#f3dca0"][n % 3], 16), n * 140);
+      box("¡El tesoro!", "💰", `¡Aquí estaba, junto a ${sp.n}!\nUn saco de monedas para tu bolsa.`);
+      boxNext("¡Bien! ▸", 1500, closeBox);
+    } else {
+      play("no");
+      box("Aquí no…", "🕳️", "Aquí no hay nada.\n¿Qué decía el mapa?\n\n" + SP.text);
+      boxNext("seguir buscando ▸", 2500, closeBox);
+    }
+  }
+  function atajoTalk() {
+    const A = ATAJOS[st.adv.n + 1] || ATAJO_GEN[st.adv.n % ATAJO_GEN.length];
+    SP.asked = true;
+    box("Un cartel junto al camino", "📜", A[0] + "\n\n" + A[1], true);
+    const c = $("choices"); c.hidden = false;
+    const opts = okPlace(A[2], [A[3], A[4]]);
+    c.innerHTML = `<div class="cwait"></div>` + opts.map((e, n) => `<button class="choice" data-k="${n + 1}" data-ok="${e === A[2] ? 1 : 0}">${e}</button>`).join("");
+    c.classList.add("locked"); c.querySelector(".cwait").style.setProperty("--d", "6000ms");
+    boxNext("seguir al castillo ▸", 9000, closeBox);
+    setTimeout(() => c.classList.remove("locked"), 6000);
+    let err = 0;
+    c.querySelectorAll(".choice").forEach(b => b.onclick = () => {
+      if (c.classList.contains("locked")) return;
+      if (b.dataset.ok === "1") {
+        play("win"); SP.done = true; extendRide(); logChal("camino atajo", A[0], err);
+        box("¡El camino secreto!", "✨", `¡Bien leído!\n${st.caballoNombre || "Tu caballo"} se mete por el camino secreto.\n¡Agárrate fuerte!`);
+        boxNext("¡Al galope! ▸", 1500, closeBox);
+      } else { err++; play("no"); b.classList.add("shake"); setTimeout(() => b.classList.remove("shake"), 400); $("line").textContent = A[0] + "\n\nLéelo otra vez: " + A[1] }
+    });
+  }
+  function extendRide() {
+    const oR = R, oB = B;
+    buildRide("ride" + st.adv.n, true);
+    R.forEach((r, j) => { if (oR[j]) r.got = oR[j].got }); B.forEach((b, j) => { if (oB[j]) Object.assign(b, oB[j]) });
+    paintLevel();
+  }
+  function specialStep() {
+    if (!SP || SP.done || mode !== "play" || P.dead) return;
+    const cx = P.x + P.w / 2;
+    if (SP.type === "door" && P.onGround && P.x + P.w > SP.x - 34) doorTalk();
+    else if (SP.type === "chest" && P.onGround && Math.abs(cx - SP.x) < 34) chestTalk();
+    else if (SP.type === "map" && P.onGround) SP.spots.forEach((sp, j) => { if (!SP.done && !sp.tried && mode === "play" && Math.abs(cx - sp.x) < 28) spotCheck(sp, j) });
+    else if (SP.type === "atajo" && !SP.asked && P.x > SP.x - 30) atajoTalk();
+  }
+  function specialDraw(cx) {
+    if (!SP) return;
+    const y = G * TS;
+    ctx.save(); ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    const emo = s => ctx.font = s + "px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
+    if (SP.type === "door") {
+      if (SP.open > 0 && SP.open < 60) SP.open++;
+      const a = 1 - SP.open / 60, x = SP.x - cx;
+      ctx.fillStyle = "#5a3a1e"; ctx.fillRect(x - 34, y - 150, 10, 150); ctx.fillRect(x + 24, y - 150, 10, 150); ctx.fillRect(x - 38, y - 160, 76, 14);
+      if (a > 0) { ctx.globalAlpha = a; ctx.fillStyle = "#8b5a2b"; ctx.fillRect(x - 24, y - 146 + SP.open * 2, 48, 146 - SP.open * 2); ctx.strokeStyle = "#211d1e"; ctx.lineWidth = 3; ctx.strokeRect(x - 24, y - 146 + SP.open * 2, 48, 146 - SP.open * 2); for (const yy of [-110, -70, -30]) { ctx.beginPath(); ctx.moveTo(x - 24, y + yy); ctx.lineTo(x + 24, y + yy); ctx.stroke() } emo(34); ctx.fillText("🔒", x, y - 66); ctx.globalAlpha = 1 }
+      emo(40); ctx.fillText(SP.e, x, y - 172);
+    } else if (SP.type === "chest") {
+      const x = SP.x - cx;
+      ctx.fillStyle = "#8b5a2b"; ctx.strokeStyle = "#211d1e"; ctx.lineWidth = 3;
+      ctx.fillRect(x - 34, y - 46, 68, 46); ctx.strokeRect(x - 34, y - 46, 68, 46);
+      ctx.save(); if (SP.open) { ctx.translate(x - 34, y - 46); ctx.rotate(-0.9); ctx.translate(-(x - 34), -(y - 46)) }
+      ctx.beginPath(); ctx.moveTo(x - 34, y - 46); ctx.quadraticCurveTo(x, y - 76, x + 34, y - 46); ctx.closePath(); ctx.fillStyle = "#a0692f"; ctx.fill(); ctx.stroke(); ctx.restore();
+      ctx.fillStyle = "#e3b04a"; ctx.fillRect(x - 7, y - 40, 14, 16); ctx.strokeRect(x - 7, y - 40, 14, 16);
+      if (SP.open) { emo(30); ctx.fillText("🪙🪙🪙", x, y - 52 + Math.sin(tick / 10) * 3) }
+    } else if (SP.type === "map") {
+      SP.spots.forEach((sp, j) => { const x = sp.x - cx; emo(70); ctx.fillText(sp.e, x, y + 6); if (SP.done && j === SP.ok) { emo(44); ctx.fillText("💰", x + 40, y - 6 + Math.sin(tick / 8) * 4) } else if (sp.tried) { emo(30); ctx.fillText("✖️", x, y - 70) } });
+    } else if (SP.type === "atajo") {
+      const x = SP.x - cx;
+      ctx.fillStyle = "#5a3a1e"; ctx.fillRect(x - 5, y - 110, 10, 110);
+      ctx.fillStyle = "#f3e6c4"; ctx.strokeStyle = "#211d1e"; ctx.lineWidth = 3; ctx.fillRect(x - 46, y - 140, 92, 50); ctx.strokeRect(x - 46, y - 140, 92, 50);
+      emo(30); ctx.fillText(SP.done ? "✨" : "❓", x, y - 104);
+    }
+    ctx.restore();
+  }
+  $("pMap").onclick = () => { if (SP && SP.type === "map" && mode === "play") mapTalk() };
+
+  /* ---------- el troll pide: ¿me cuentas un chiste? ¿me dices una adivinanza? ---------- */
+  function tellChal() {
+    const joke = st.adv.n % 2 === 0;
+    return { kind: "cuenta", joke, tipo: joke ? "troll chiste de Agus" : "troll adivinanza de Agus", plain: joke ? "Agus le cuenta un chiste al troll" : "Agus le dice una adivinanza al troll",
+      q: joke ? "¡Grrr! Hoy estoy aburridísimo.\n¿Me cuentas un chiste?\nSi me río, te dejo pasar." : "¡Grrr! Hoy quiero pensar.\n¿Me dices una adivinanza?\nSi no la adivino, te dejo pasar." };
+  }
+  function tellUI() {
+    const c = $("choices"); c.hidden = false; c.classList.add("locked");
+    c.innerHTML = `<div class="cwait"></div><button class="soft" id="tTold" disabled>¡Ya se ${chal.joke ? "lo" : "la"} conté!</button><span class="tellhelp">Cuéntaselo en voz alta. ¿No se te ocurre ${chal.joke ? "ninguno" : "ninguna"}? Pide ayuda a papá.</span>`;
+    c.querySelector(".cwait").style.setProperty("--d", "7000ms");
+    clearTimeout(talkTimer); talkTimer = setTimeout(() => { c.classList.remove("locked"); $("tTold").disabled = false }, 7000);
+    $("tTold").onclick = () => {
+      $("tTold").disabled = true; c.hidden = true;
+      if (chal.joke) {
+        $("line").textContent = "Jo… jo… ¡JA, JA, JA, JA!\n¡JUA, JUA, JUA! ¡Qué bueno!\nHacía cien años que no me reía así."; [523, 659, 523, 784, 659, 880].forEach((f, n) => tone(f, .12, n * .13, "square", .06));
+        for (let n = 0; n < 5; n++) setTimeout(() => burst(TROLL.x + 70, TROLL.y + 30, ["#e3b04a", "#6e9a3c", "#c80919"][n % 3], 10), n * 200);
+      } else { $("line").textContent = "Mmm… mmm… ¿qué será, qué será?\n¡No lo sé! ¿Qué es?\n…¡Ahhh! ¡Me ganaste, escudero!"; [392, 349, 330, 523].forEach((f, n) => tone(f, .25, n * .3, "sine", .1)) }
+      st.trollRisas = (st.trollRisas || 0) + 1; save();
+      $("tnext").hidden = false; gate($("tnext"), 3500); talkI = TALK.length - 1;
+      afterTalk = () => { $("talk").hidden = true; $("plat").classList.remove("talking"); TROLL.state = "leaving"; TROLL.t = 0; mode = "play"; st.trollN++; save() };
+      if (window.__plog) window.__plog({ tipo: chal.tipo, frase: chal.plain, errores: 0 });
+    };
   }
 
   /* ---------- el troll ---------- */
@@ -3728,9 +4139,9 @@ const PL = (() => {
     return { kind: "memoria", tipo: pick.a < 0 ? "troll memoria" : "troll memoria vieja", q, plain: body, opts: [last, ...ds], ok: last, cls: "wd" };
   }
   function makeChallenge(n) {
-    const k = n % 4;
+    if (lvIdx === 1) return tellChal();
     let c = null;
-    try { if (k === 1) c = numChal(n); else if (k === 2) c = writeChal(n >> 2); else if (k === 3) c = memoChal(n) } catch (e) { c = null }
+    try { if (n % 2 === 1) c = memoChal(n) } catch (e) { c = null }
     return c || riddleChal();
   }
   function gate(el, ms) {
@@ -3743,9 +4154,10 @@ const PL = (() => {
     $("talk").hidden = false;
     $("who").textContent = L.who === "troll" ? "El troll" : "Agustín";
     $("line").textContent = L.t;
-    $("pT").hidden = L.who !== "troll"; $("pA").hidden = L.who === "troll";
+    $("pT").hidden = L.who !== "troll"; $("pA").hidden = L.who === "troll"; $("pE").hidden = true;
     $("tnext").hidden = !!L.ask; $("choices").hidden = !L.ask;
     play("blip");
+    if (L.ask && chal && chal.kind === "cuenta") { tellUI(); return }
     if (L.ask && chal && chal.kind === "escribe") {
       $("choices").classList.remove("locked");
       $("choices").innerHTML = `<span class="temoji">${chal.emoji}</span><span style="font:700 60px Andika,Georgia,serif;letter-spacing:6px">${chal.word}</span><input id="tword" autocomplete="off" spellcheck="false" maxlength="10"><button id="tgo">¡Listo!</button>`;
@@ -3842,6 +4254,7 @@ const PL = (() => {
     ride = !!L.final;
     if (ride) buildRide("ride" + st.adv.n); else build("a" + st.adv.n + "n" + lvIndex);
     paintLevel();
+    lvIdx = ride ? 3 : lvIndex;
     riding = st.establo.some(p => p.e === "🐴");
     P = { x: 2 * TS, y: (G - 3) * TS, vx: 0, vy: 0, w: riding ? 62 : 30, h: riding ? 90 : 66, onGround: false, face: 1, coyote: 0, buffer: 0, hurt: 0, dead: 0, anim: 0 };
     spawn = { x: 2 * TS, y: (G - 3) * TS }; keys = { left: false, right: false }; jumpHeld = false;
@@ -3850,18 +4263,26 @@ const PL = (() => {
     drawHearts();
     $("ptitle").textContent = ride ? "La cabalgata final" : L.pt ? sentenceCase(L.pt) : "El camino";
     $("pTop").textContent = ride ? "¡El premio te espera!" : "Entre niveles";
-    $("pHow").innerHTML = ride ? "¡El caballo galopa solo!<br>Tú solo saltas con la barra espaciadora." : "Llega hasta el final del camino.";
+    const hn = st.caballoNombre ? "¡" + st.caballoNombre + " galopa solo!" : "¡El caballo galopa solo!";
+    $("pHow").innerHTML = ride ? hn + "<br>Tú solo saltas. Si ves un cartel, ¡léelo!" : lvIdx === 0 ? "Llega hasta el final del camino.<br>Hay una puerta con candado de letras." : lvIdx === 1 ? "Llega hasta el final del camino.<br>Hay un cofre con candado de números." : "Hay un tesoro escondido.<br>¡Lee bien el mapa!";
     $("pKeys").textContent = ride ? "espacio = saltar" : "flechas ◀ ▶ = caminar · espacio = saltar";
     $("plat").classList.remove("talking"); $("talk").hidden = true; $("pwin").hidden = true;
     $("pT").src = $("pT").getAttribute("src") || portrait(k => { k.g.translate(140, 385); k.g.scale(1.25, 1.25); drawTroll(k, 0) });
     $("pA").src = $("pA").getAttribute("src") || portrait(k => { k.g.translate(140, 430); k.g.scale(2.6, 2.6); drawAgus(k, "idle", 0, 0, {}) });
-    $("pintro").hidden = false; mode = "intro";
-    $("plat").hidden = false;
-    $("pintroGo").onclick = () => { $("pintro").hidden = true; mode = "play"; startMusic(); last = performance.now(); acc = 0; if (!raf) raf = requestAnimationFrame(frame) };
+    makeSpecial(lvIdx);
+    mode = "intro"; $("plat").hidden = false;
+    const showIntroPlate = () => { $("pintro").hidden = false };
+    if (riding && !st.caballoNombre) {
+      $("pName").hidden = false; const inp = $("pNameIn"); inp.value = "";
+      inp.onkeydown = e => { e.stopPropagation(); if (e.key === "Enter") $("pNameGo").click() };
+      setTimeout(() => inp.focus(), 80);
+      $("pNameGo").onclick = () => { let v = inp.value.trim(); if (!v) { inp.classList.add("no"); setTimeout(() => inp.classList.remove("no"), 500); return } v = v.charAt(0).toUpperCase() + v.slice(1).toLowerCase(); st.caballoNombre = v; const h = st.establo.find(q => q.e === "🐴"); if (h) h.n = v.toUpperCase() + ", EL CABALLO BLANCO"; save(); play("win"); $("pName").hidden = true; $("pHow").innerHTML = $("pHow").innerHTML.replace("¡El caballo galopa solo!", "¡" + v + " galopa solo!"); showIntroPlate() };
+    } else showIntroPlate();
+    $("pintroGo").onclick = () => { $("pintro").hidden = true; mode = "play"; startMusic(); last = performance.now(); acc = 0; if (!raf) raf = requestAnimationFrame(frame); if (SP && SP.type === "map") setTimeout(mapTalk, 400) };
     last = performance.now(); if (!raf) raf = requestAnimationFrame(frame);
   }
   function portrait(fn) { const c = canvasOf(280, 300); const k = kit(c); fn(k); return c.toDataURL() }
-  return { start, get P() { return P }, get mode() { return mode }, get TROLL() { return TROLL } };
+  return { start, get P() { return P }, get mode() { return mode }, get TROLL() { return TROLL }, get SP() { return SP }, get LEN() { return LEN } };
 })();
 window.__PL = PL;
 function platform(lvIndex, L, done) { $("read").hidden = true; PL.start(lvIndex, L, done) }
